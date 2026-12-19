@@ -1,2 +1,2 @@
 # Portfolio
-Portfolio to displau engineering work
+Portfolio to display engineering work
