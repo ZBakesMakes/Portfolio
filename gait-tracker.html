@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wearable Gait Tracker · Zach Baker</title>
+<meta name="claude:search" content="Personal engineering portfolio of a mechanical and bioengineering student: project case studies on a wearable gait tracker, a custom circuit board, an embedded handheld, and design course work, plus an about page. Clean light layout with photo cards.">
+<meta name="description" content="A hip-worn sensor that helps older adults understand their own fall risk at home, without waiting for a clinic visit.">
+<meta property="og:title" content="Wearable Gait Tracker · Zach Baker">
+<meta property="og:description" content="A hip-worn sensor that helps older adults understand their own fall risk at home, without waiting for a clinic visit.">
+<meta property="og:image" content="img/gait-kit.jpg">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZB</span><span class="brand-name">Zach Baker</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html#work" aria-current="page">Work</a>
+    <a href="about.html">About</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a class="hide-sm" href="https://www.linkedin.com/in/bakerzachj/" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+  <a class="back" href="index.html#work">← All work</a>
+  <header class="p-head">
+    <p class="eyebrow">Senior design · Bioengineering capstone</p>
+    <h1>Wearable Gait Tracker</h1>
+    <p class="lede">A hip-worn sensor that helps older adults understand their own fall risk at home, without waiting for a clinic visit.</p>
+  </header>
+  <dl class="meta"><div><dt>Role</dt><dd>Hardware lead</dd></div><div><dt>Timeline</dt><dd>2026 – 2027</dd></div><div><dt>Team</dt><dd>Bioengineering capstone team</dd></div><div><dt>Tools</dt><dd>ESP32, LSM6DS IMU, Arduino, KiCad, foam core</dd></div></dl>
+  <figure class="p-hero"><img src="img/gait-kit.jpg" alt="Gait tracker enclosure, open electronics housing, belt clip, and elastic waist strap laid out on a table" width="1600" height="1000"></figure>
+  <div class="p-body">
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#problem">The problem</a></li><li><a href="#role">My role</a></li><li><a href="#ethnography">Ethnography</a></li><li><a href="#prototyping">Prototyping</a></li><li><a href="#next">Verification and next steps</a></li></ol></nav>
+    <div class="content"><section id="problem"><h2>The problem</h2>
+<p>Falls are one of the leading causes of injury in older adults, yet fall risk often goes unnoticed until a fall actually happens. Assessments usually happen in a clinic or physical therapy session, which only captures how someone moves on that one day.</p>
+<p>Our team set out to understand where fall-risk care falls short, and to design a wearable that helps people learn about their own fall risk at home, without needing an appointment.</p>
+<div class="callout"><p><strong>Outcome:</strong> We took first prize in the bioengineering group at the Capstone Expo.</p></div>
+<figure class=""><a href="img/gait-expo.jpg" target="_blank" rel="noopener"><img src="img/gait-expo.jpg" alt="Zach standing beside the team's research poster and device demo at the Capstone Expo" loading="lazy"></a><figcaption>Presenting the project at the Capstone Expo.</figcaption></figure></section><section id="role"><h2>My role</h2>
+<p>From initial prototyping to design freeze, I owned the hardware and technical design of our hip-worn gait monitor.</p>
+<ul><li>Selected the core electronics, pairing an ESP32 microcontroller with an LSM6DS motion sensor to capture walking data at about 100 Hz, and wrote the first bill of materials.</li><li>Ran the power analysis that sized the battery for multi-day use.</li><li>Led usability studies with foam-core models to refine the form factor and how the device is worn.</li><li>Turned user needs into measurable hardware requirements based on wearable-device safety standards, and carried the design through to freeze.</li><li>Designed the custom PCB that replaces our dev-board stack (<a href="pcb.html">see the PCB project</a>).</li></ul><div class="figs crop"><figure class=""><a href="img/gait-soldering.jpg" target="_blank" rel="noopener"><img src="img/gait-soldering.jpg" alt="Zach soldering the prototype electronics at a lab bench" loading="lazy"></a><figcaption>Building the first electronic prototype.</figcaption></figure><figure class=""><a href="img/gait-electronics.jpg" target="_blank" rel="noopener"><img src="img/gait-electronics.jpg" alt="Stacked microcontroller and sensor development boards" loading="lazy"></a><figcaption>Dev-board prototype used to validate sensing and logging.</figcaption></figure></div></section><section id="ethnography"><h2>Ethnography</h2>
+<p>Before committing to a solution, we needed to understand the problem from the people who deal with it every day. I led the online portion of our clinical outreach, contacting clinicians directly and posting in physical therapy and occupational therapy communities to reach more practitioners than local contacts alone.</p>
+<p>I tailored the questions to each audience. With PTs, I focused on balance and gait assessments, common causes of falls, and where existing tools fail patients. With OTs, I shifted toward home safety, daily living, and adaptive equipment, since that is where much of their fall-prevention work happens.</p>
+<div class="callout"><p><strong>What we learned:</strong> patients have very little insight into their own fall risk between clinical visits. That finding moved us toward a device that gives people meaningful information about themselves outside the clinic.</p></div>
+<figure class="white"><a href="img/gait-reddit-pt.jpg" target="_blank" rel="noopener"><img src="img/gait-reddit-pt.jpg" alt="Screenshot of an outreach post asking physical therapists about gaps in fall risk assessment" loading="lazy"></a></figure><figure class=""><a href="img/gait-ethnography-poster.jpg" target="_blank" rel="noopener"><img src="img/gait-ethnography-poster.jpg" alt="The project team standing with their ethnography poster" loading="lazy"></a><figcaption>Our ethnography poster, which I presented to the course for feedback on design goals and feasibility.</figcaption></figure></section><section id="prototyping"><h2>Prototyping</h2>
+<p>Once the unmet need was defined, I led the team's first round of prototyping. I built foam-core models of several possible form factors, along with mockups of the user interface.</p>
+<p>The goal was to learn fast and cheaply. Instead of investing in electronics and CAD before we knew what users wanted, the foam-core models let our clinical partners handle each option and give feedback on shape, size, wearability, and how the interface should present information.</p>
+<div class="figs three crop"><figure class=""><a href="img/gait-foamcore.jpg" target="_blank" rel="noopener"><img src="img/gait-foamcore.jpg" alt="Zach cutting foam core on a cutting mat" loading="lazy"></a><figcaption>Cutting foam-core form-factor models.</figcaption></figure><figure class=""><a href="img/gait-gui.jpg" target="_blank" rel="noopener"><img src="img/gait-gui.jpg" alt="Paper mockup of the phone interface showing daily step count and walking speed" loading="lazy"></a><figcaption>Interface mockup tested alongside the models.</figcaption></figure><figure class=""><a href="img/gait-on-hip.jpg" target="_blank" rel="noopener"><img src="img/gait-on-hip.jpg" alt="Foam-core device worn on the hip over a shirt" loading="lazy"></a><figcaption>Testing wear position on the hip.</figcaption></figure></div><p>I then translated that feedback into the bill of materials for our first electronic prototype, built around a microcontroller and an inertial measurement unit (IMU) to capture movement data.</p></section><section id="next"><h2>Verification and next steps</h2>
+<p>I own the physical verification tests, including confirming that the housing's geometry and mass meet the product design specification so the device is easy and comfortable to wear.</p>
+<ul><li>Assemble and bring up the custom PCB.</li><li>Low-power firmware (buffered IMU reads with light sleep) to extend runtime.</li><li>Validate gait speed against a VICON motion-capture system.</li><li>Design the final enclosure from the board's 3D model.</li></ul></section></div>
+  </div>
+  <nav class="pager" aria-label="More projects"><span></span><a class="next" href="pcb.html"><small>Next →</small>Custom PCB for the Gait Tracker</a></nav>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <p>© 2026 Zach Baker · Mechanical &amp; Bioengineering, University of Pittsburgh</p>
+  <nav aria-label="Footer">
+    <a href="mailto:zachbaker003@gmail.com">zachbaker003@gmail.com</a>
+    <a href="https://www.linkedin.com/in/bakerzachj/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+  </nav>
+</div></footer>
+</body>
+</html>

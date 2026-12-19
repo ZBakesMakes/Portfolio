@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom PCB for the Gait Tracker · Zach Baker</title>
+<meta name="claude:search" content="Personal engineering portfolio of a mechanical and bioengineering student: project case studies on a wearable gait tracker, a custom circuit board, an embedded handheld, and design course work, plus an about page. Clean light layout with photo cards.">
+<meta name="description" content="A 35 × 35 mm, 2-layer board that combines a microcontroller, motion sensor, battery charging, a real-time clock, and microSD logging, replacing a stack of three development boards.">
+<meta property="og:title" content="Custom PCB for the Gait Tracker · Zach Baker">
+<meta property="og:description" content="A 35 × 35 mm, 2-layer board that combines a microcontroller, motion sensor, battery charging, a real-time clock, and microSD logging, replacing a stack of three development boards.">
+<meta property="og:image" content="img/pcb-render.jpg">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZB</span><span class="brand-name">Zach Baker</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html#work" aria-current="page">Work</a>
+    <a href="about.html">About</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a class="hide-sm" href="https://www.linkedin.com/in/bakerzachj/" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+  <a class="back" href="index.html#work">← All work</a>
+  <header class="p-head">
+    <p class="eyebrow">Senior design · Electronics</p>
+    <h1>Custom PCB for the Gait Tracker</h1>
+    <p class="lede">A 35 × 35 mm, 2-layer board that combines a microcontroller, motion sensor, battery charging, a real-time clock, and microSD logging, replacing a stack of three development boards.</p>
+  </header>
+  <dl class="meta"><div><dt>Role</dt><dd>Sole designer</dd></div><div><dt>Board</dt><dd>2 layers, 35 × 35 mm</dd></div><div><dt>Parts</dt><dd>57 components, 80 vias</dd></div><div><dt>Tools</dt><dd>KiCad, JLCPCB assembly</dd></div></dl>
+  <figure class="p-hero contain"><img src="img/pcb-render.jpg" alt="3D render of the custom gait tracker circuit board with ESP32 module, microSD slot, and battery connector" width="1600" height="1000"></figure>
+  <div class="p-body">
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#overview">Overview</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#power">Power architecture</a></li><li><a href="#layout">Layout and decisions</a></li><li><a href="#failure">A failure that shaped the design</a></li><li><a href="#lessons">Lessons learned</a></li></ol></nav>
+    <div class="content"><section id="overview"><h2>Overview</h2>
+<p>I owned this board from start to finish, taking it from schematic through layout to manufacturing files. It builds on our dev-board prototype to make the device smaller, more efficient, and easier to wear.</p>
+<div class="numbers"><div><b>35 × 35 mm</b><span>board outline</span></div><div><b>2</b><span>copper layers</span></div><div><b>57</b><span>components</span></div><div><b>80</b><span>vias</span></div><div><b>0402 / 0603</b><span>passive sizes</span></div></div></section><section id="requirements"><h2>Requirements</h2><p>Four product requirements set the board's electrical and physical constraints.</p><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>What it meant for the PCB</th></tr></thead><tbody><tr><td>Runs at least 16 hours on a charge</td><td>Power budget sets battery size (650–850 mAh on current firmware); low-sleep-current MCU; wide power traces to avoid brownouts</td></tr><tr><td>Syncs to the interface within 60 seconds</td><td>Bluetooth LE module with its antenna at a board corner and a copper keep-out</td></tr><tr><td>Accurate gait data, timestamped over days</td><td>IMU near the board center; 104 Hz raw logging to microSD; battery-backed RTC</td></tr><tr><td>Small and safe to wear</td><td>35 × 35 mm, 0402 passives, reverse-polarity protection, controlled charge current</td></tr></tbody></table></div></section><section id="power"><h2>Power architecture</h2>
+<p>Plugged in, USB powers the board through a Schottky diode while the charger fills the battery. Unplugged, a load-sharing FET switches the battery in. Either way, one regulator feeds every chip, and a polarity FET blocks a reversed battery.</p>
+<figure class="white pad"><a href="img/pcb-power.jpg" target="_blank" rel="noopener"><img src="img/pcb-power.jpg" alt="Block diagram: USB-C and LiPo battery feed a 3.3 V regulator through a Schottky diode and load-sharing FET, powering the ESP32, IMU, RTC, and microSD" loading="lazy"></a><figcaption>One protected 3.3 V rail, fed from USB or the battery.</figcaption></figure></section><section id="layout"><h2>Layout and decisions</h2><figure class="white narrow"><a href="img/pcb-layout.jpg" target="_blank" rel="noopener"><img src="img/pcb-layout.jpg" alt="KiCad layout view of the two-layer board with the antenna area marked in the top corner" loading="lazy"></a><figcaption>Antenna area in the corner with a copper keep-out; IMU near the center.</figcaption></figure><div class="table-wrap"><table><thead><tr><th>Decision</th><th>Why</th></tr></thead><tbody><tr><td>ESP32-C3-MINI-1 module instead of the Feather's ESP32</td><td>Lowest sleep current, built-in USB (no USB-serial chip), Bluetooth 5</td></tr><tr><td>Load-sharing power path (Schottky diode + P-MOSFET)</td><td>The board runs from USB when plugged in, so the charger only charges the battery</td></tr><tr><td>Reverse-polarity MOSFET on the battery input</td><td>Blocks a reversed battery, the failure we saw in prototyping</td></tr><tr><td>Latching button switching the regulator's enable pin</td><td>Tiny switch, and charging still works when the device is off</td></tr><tr><td>RTC backed up by the main battery</td><td>Keeps time while off without a coin cell, saving board space</td></tr><tr><td>Antenna at a board corner with a copper keep-out</td><td>Preserves Bluetooth range for the 60-second sync requirement</td></tr><tr><td>IMU near the board center</td><td>Least board flex and farthest from warm power parts</td></tr></tbody></table></div></section><section id="failure"><h2>A failure that shaped the design</h2>
+<p>During prototyping, a battery overheated. I traced the failure and designed it out of this revision: a reverse-polarity MOSFET now blocks a reversed battery, and the charger's current is limited. Finding that failure on cheap dev boards, before committing to a custom board, was exactly the point of prototyping first.</p>
+</section><section id="lessons"><h2>Lessons learned</h2><ul><li><strong>Power budget drives physical size.</strong> Battery capacity, not the electronics, set the device's footprint.</li><li><strong>Placement decides RF performance.</strong> The antenna, battery, and connectors had to be arranged before anything else.</li><li><strong>Prototype with dev boards first.</strong> It exposed real failure modes cheaply.</li></ul><h3>Skills</h3><ul class="skills"><li>Schematic capture</li><li>PCB layout (KiCad)</li><li>Battery and power-path design</li><li>Sensor integration (IMU, I2C, SPI)</li><li>Embedded firmware (Arduino, ESP32)</li><li>DFM for machine assembly</li><li>Failure investigation</li></ul></section></div>
+  </div>
+  <nav class="pager" aria-label="More projects"><a href="gait-tracker.html"><small>← Previous</small>Wearable Gait Tracker</a><a class="next" href="keychain.html"><small>Next →</small>Pocket OLED Handheld</a></nav>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <p>© 2026 Zach Baker · Mechanical &amp; Bioengineering, University of Pittsburgh</p>
+  <nav aria-label="Footer">
+    <a href="mailto:zachbaker003@gmail.com">zachbaker003@gmail.com</a>
+    <a href="https://www.linkedin.com/in/bakerzachj/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+  </nav>
+</div></footer>
+</body>
+</html>

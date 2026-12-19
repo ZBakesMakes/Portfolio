@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket OLED Handheld · Zach Baker</title>
+<meta name="claude:search" content="Personal engineering portfolio of a mechanical and bioengineering student: project case studies on a wearable gait tracker, a custom circuit board, an embedded handheld, and design course work, plus an about page. Clean light layout with photo cards.">
+<meta name="description" content="A battery-powered ESP32-C3 handheld with a 128 × 64 OLED, a two-button interface, three games, and deep-sleep power management. Designed, wired, programmed, and enclosed as an anniversary gift.">
+<meta property="og:title" content="Pocket OLED Handheld · Zach Baker">
+<meta property="og:description" content="A battery-powered ESP32-C3 handheld with a 128 × 64 OLED, a two-button interface, three games, and deep-sleep power management. Designed, wired, programmed, and enclosed as an anniversary gift.">
+<meta property="og:image" content="img/keychain-final.jpg">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZB</span><span class="brand-name">Zach Baker</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html#work" aria-current="page">Work</a>
+    <a href="about.html">About</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a class="hide-sm" href="https://www.linkedin.com/in/bakerzachj/" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+  <a class="back" href="index.html#work">← All work</a>
+  <header class="p-head">
+    <p class="eyebrow">Personal project · Embedded</p>
+    <h1>Pocket OLED Handheld</h1>
+    <p class="lede">A battery-powered ESP32-C3 handheld with a 128 × 64 OLED, a two-button interface, three games, and deep-sleep power management. Designed, wired, programmed, and enclosed as an anniversary gift.</p>
+  </header>
+  <dl class="meta"><div><dt>Role</dt><dd>Solo build</dd></div><div><dt>Timeline</dt><dd>Fall 2026</dd></div><div><dt>Hardware</dt><dd>XIAO ESP32-C3, SSD1306 OLED, 1100 mAh LiPo</dd></div><div><dt>Tools</dt><dd>Arduino IDE, C++, perfboard, 3D printing</dd></div></dl>
+  <figure class="p-hero"><img src="img/keychain-final.jpg" alt="Finished white 3D-printed handheld with a small OLED screen and two buttons" width="1600" height="1000"></figure>
+  <div class="p-body">
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#goal">The goal</a></li><li><a href="#system">System design</a></li><li><a href="#build">Build</a></li><li><a href="#firmware">Firmware and power</a></li><li><a href="#tradeoffs">Trade-offs</a></li></ol></nav>
+    <div class="content"><section id="goal"><h2>The goal</h2>
+<p>Build a giftable handheld that works with only two buttons, runs for weeks on one charge, and charges over USB-C. Constraints: off-the-shelf parts, a small footprint, and a hard deadline.</p>
+</section><section id="system"><h2>System design</h2>
+<p>Every pin was chosen for a reason, mostly to keep deep-sleep wake reliable and the battery reading accurate.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Pin</th><th>Why this pin</th></tr></thead><tbody><tr><td>OLED (I2C)</td><td>D4 / D5</td><td>Default I2C pins, no boot-time role</td></tr><tr><td>Buttons</td><td>D2 / D3</td><td>Among the only pins (GPIO 0–5) that can wake the chip from deep sleep</td></tr><tr><td>Battery sense</td><td>A1</td><td>On the ADC that keeps working while Wi-Fi is on, and not a boot-mode pin</td></tr><tr><td>Power</td><td>Switch in series with the battery</td><td>The XIAO doesn't expose an enable pin</td></tr></tbody></table></div>
+<p>Battery voltage is read through a 330 kΩ / 330 kΩ divider with a 100 nF capacitor. It draws about 6 µA from the battery, and the capacitor supplies the brief current the ADC needs for each reading. External 10 kΩ pull-ups keep wake-from-sleep reliable.</p>
+</section><section id="build"><h2>Build</h2><div class="figs three crop"><figure class=""><a href="img/keychain-parts.jpg" target="_blank" rel="noopener"><img src="img/keychain-parts.jpg" alt="Components laid out: OLED, microcontroller, perfboard, buttons, and LiPo battery" loading="lazy"></a><figcaption>Parts before assembly.</figcaption></figure><figure class=""><a href="img/keychain-breadboard.jpg" target="_blank" rel="noopener"><img src="img/keychain-breadboard.jpg" alt="Breadboard prototype connected to the battery" loading="lazy"></a><figcaption>Breadboard prototype, used to validate the I2C bus, buttons, and battery charging and measurement.</figcaption></figure><figure class=""><a href="img/keychain-perfboard.jpg" target="_blank" rel="noopener"><img src="img/keychain-perfboard.jpg" alt="Hand-wired perfboard with the microcontroller and wiring" loading="lazy"></a><figcaption>Perfboard build: USB-C at the board edge, divider and pull-ups next to their pins.</figcaption></figure></div><p>The final stack goes OLED and buttons, perfboard, microcontroller, then foam and Kapton tape insulating the battery, all inside a 3D-printed enclosure.</p><figure class="narrow"><a href="img/keychain-final-2.jpg" target="_blank" rel="noopener"><img src="img/keychain-final-2.jpg" alt="Finished handheld showing the OLED screen and buttons" loading="lazy"></a><figcaption>The finished handheld.</figcaption></figure></section><section id="firmware"><h2>Firmware and power</h2>
+<p>The firmware is an event-driven state machine: a boot animation, a Wi-Fi time sync on cold boot, a main menu, three games, and messages. High scores and the last known time persist in flash.</p>
+<ul><li>CPU runs at 80 MHz to save power.</li><li>After 45 s idle it shows a screensaver, then enters deep sleep 30 s later; either button wakes it.</li><li>I verified the firmware by compiling against the real display library on my computer and running scripted button-press simulations before flashing hardware.</li></ul><div class="numbers"><div><b>~35 mA</b><span>estimated active current</span></div><div><b>~0.1 mA</b><span>estimated deep-sleep current</span></div><div><b>~6 weeks</b><span>estimated typical use per charge</span></div></div><p class="muted">Power figures are design estimates; measured values are next.</p></section><section id="tradeoffs"><h2>Trade-offs</h2><ul><li>The slide switch disconnects the battery, so it only charges over USB when the switch is on.</li><li>There's no RTC crystal, so time drifts in deep sleep; it resyncs on cold boot when known Wi-Fi is nearby.</li><li>Battery percentage reads near 100% while plugged in, because the reading sees the charger voltage.</li></ul><p><strong>Next:</strong> a custom KiCad carrier board to replace the perfboard.</p></section></div>
+  </div>
+  <nav class="pager" aria-label="More projects"><a href="pcb.html"><small>← Previous</small>Custom PCB for the Gait Tracker</a><a class="next" href="jam-on.html"><small>Next →</small>Jam On!</a></nav>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <p>© 2026 Zach Baker · Mechanical &amp; Bioengineering, University of Pittsburgh</p>
+  <nav aria-label="Footer">
+    <a href="mailto:zachbaker003@gmail.com">zachbaker003@gmail.com</a>
+    <a href="https://www.linkedin.com/in/bakerzachj/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+  </nav>
+</div></footer>
+</body>
+</html>
