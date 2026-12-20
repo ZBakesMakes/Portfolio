@@ -21,6 +21,7 @@ def header(active):
   <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZB</span><span class="brand-name">Zach Baker</span></a>
   <nav class="nav" aria-label="Main">
     {a("index.html#work","Work","work")}
+    {a("skills.html","Skills","skills")}
     {a("about.html","About","about")}
     {a("resume.pdf","Resume","resume", ' target="_blank" rel="noopener"')}
     <a class="hide-sm" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>

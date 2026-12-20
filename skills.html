@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills map · Zach Baker</title>
+<meta name="claude:search" content="Personal engineering portfolio of a mechanical and bioengineering student: project case studies on a wearable gait tracker, a custom circuit board, an embedded handheld, and design course work, plus an about page. Clean light layout with photo cards.">
+<meta name="description" content="How Zach Baker's mechanical, bioengineering, and mechatronics skills connect to his projects.">
+<meta property="og:title" content="Skills map · Zach Baker">
+<meta property="og:description" content="How Zach Baker's mechanical, bioengineering, and mechatronics skills connect to his projects.">
+<meta property="og:image" content="https://zbakerengineering.com/img/gait-kit.jpg">
+<meta property="og:url" content="https://zbakerengineering.com/skills.html">
+<link rel="canonical" href="https://zbakerengineering.com/skills.html">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZB</span><span class="brand-name">Zach Baker</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="skills.html" aria-current="page">Skills</a>
+    <a href="about.html">About</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a class="hide-sm" href="https://www.linkedin.com/in/bakerzachj/" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+  <div class="sm-head">
+    <div>
+      <p class="eyebrow">Skills map</p>
+      <h1>From field, to skill, to the work behind it</h1>
+      <p class="lede">Select a field or a skill to trace it outward to the projects that use it. Select a project to open it.</p>
+      <div class="sm-legend"><span>Field</span><span>Skill</span><span>Project</span></div>
+    </div>
+    <div class="sm-status"><span id="sm-readout" aria-live="polite"></span><button class="sm-reset" id="sm-reset" type="button">Clear</button></div>
+  </div>
+  <div id="sm-map">
+    <svg class="sm-radial" id="sm-radial" role="group" aria-label="Skills map: fields in the inner ring, skills in the middle ring, projects in the outer ring"></svg>
+    <div class="sm-list">
+      <section class="sm-fields"><h2><span>01</span> Field</h2><div class="sm-nodes" id="sm-cf"></div></section>
+      <section class="sm-skills"><h2><span>02</span> Skill</h2><div class="sm-nodes" id="sm-cs"></div></section>
+      <section class="sm-projects"><h2><span>03</span> Project</h2><div class="sm-nodes" id="sm-cp"></div></section>
+    </div>
+  </div>
+  <noscript><p>The skills map needs JavaScript. See the <a href="index.html#work">project list</a> instead.</p></noscript>
+</div>
+<script type="application/json" id="sm-data">{"fields": [{"id": "me", "k": "MECHE", "short": "MechE", "name": "Mechanical Engineering"}, {"id": "bio", "k": "BIOE", "short": "BioE", "name": "Bioengineering"}, {"id": "rob", "k": "ROBOTICS", "short": "Robotics", "name": "Robotics & Mechatronics"}], "skills": [{"id": "cad", "short": "CAD", "name": "CAD modeling", "note": "SolidWorks (CSWA), Fusion 360", "f": ["me"], "p": ["bridge", "medical-product-design"]}, {"id": "fea", "short": "FEA & statics", "name": "FEA and statics", "note": "SolidWorks Simulation vs. hand calcs", "f": ["me"], "p": ["bridge"]}, {"id": "num", "short": "Numerical analysis", "name": "Numerical analysis", "note": "MATLAB optimization, Python", "f": ["me", "bio"], "p": ["bridge", "schneider"]}, {"id": "test", "short": "Test methods", "name": "Test methods and fixtures", "note": "Fixture design, CAPA investigation", "f": ["me", "bio"], "p": ["jnj"]}, {"id": "med", "short": "Medical devices", "name": "Medical device design", "note": "Design controls, looks-like models", "f": ["bio", "me"], "p": ["jnj", "medical-product-design", "gait-tracker"]}, {"id": "img", "short": "Imaging", "name": "Imaging and segmentation", "note": "Micro-CT, Python, MATLAB", "f": ["bio"], "p": ["schneider"]}, {"id": "user", "short": "User research", "name": "User research and usability", "note": "PT/OT interviews, user testing", "f": ["bio"], "p": ["jam-on", "gait-tracker"]}, {"id": "wear", "short": "Wearables", "name": "Wearable sensing", "note": "IMU, heart rate, e-textiles", "f": ["bio", "rob"], "p": ["gait-tracker", "vital-wear"]}, {"id": "sense", "short": "Sensors & logging", "name": "Sensors and data logging", "note": "IMU over I2C/SPI, microSD", "f": ["rob", "bio"], "p": ["gait-tracker", "pcb"]}, {"id": "fw", "short": "Firmware", "name": "Embedded firmware", "note": "ESP32, Arduino, C/C++", "f": ["rob"], "p": ["jam-on", "gait-tracker", "vital-wear", "pcb", "keychain"]}, {"id": "pcbd", "short": "PCB design", "name": "PCB design", "note": "KiCad schematic and layout", "f": ["rob"], "p": ["pcb"]}, {"id": "power", "short": "Power design", "name": "Power and battery design", "note": "LiPo charging, deep sleep", "f": ["rob"], "p": ["pcb", "keychain"]}, {"id": "proto", "short": "Prototyping", "name": "Rapid prototyping", "note": "3D printing, laser cutting, vacuum forming", "f": ["me", "rob"], "p": ["medical-product-design", "jam-on", "gait-tracker", "keychain"]}, {"id": "dfm", "short": "DFM & GD&T", "name": "DFM and GD&T", "note": "Drawings, machine-assembly design", "f": ["me", "rob"], "p": ["jnj", "pcb"]}], "projects": [{"id": "jnj", "short": "J&J co-op", "name": "J&J MedTech co-op", "sub": "Co-op · 2025", "glyph": "J&J", "href": "about.html"}, {"id": "schneider", "short": "Schneider Lab", "name": "Schneider Lab", "sub": "Research · 2024–", "glyph": "LAB", "href": "about.html"}, {"id": "bridge", "short": "Truss Bridge", "name": "Truss Bridge Analysis", "sub": "MATLAB · SolidWorks", "img": "img/bridge-model.jpg", "href": "bridge.html"}, {"id": "medical-product-design", "short": "Med. Product", "name": "Medical Product Design", "sub": "Looks-like model", "img": "img/bioeng-final.jpg", "href": "medical-product-design.html"}, {"id": "jam-on", "short": "Jam On!", "name": "Jam On!", "sub": "First place · Swanson Expo", "img": "img/jamon-kids.jpg", "href": "jam-on.html"}, {"id": "gait-tracker", "short": "Gait Tracker", "name": "Wearable Gait Tracker", "sub": "Capstone · first prize", "img": "img/gait-kit.jpg", "href": "gait-tracker.html"}, {"id": "vital-wear", "short": "Vital Wear", "name": "Vital Wear", "sub": "E-textiles", "img": "img/vital-shirt.jpg", "href": "vital-wear.html"}, {"id": "pcb", "short": "Custom PCB", "name": "Custom PCB", "sub": "KiCad · 2-layer", "img": "img/pcb-render.jpg", "href": "pcb.html"}, {"id": "keychain", "short": "OLED Handheld", "name": "Pocket OLED Handheld", "sub": "ESP32-C3 · gift build", "img": "img/keychain-final.jpg", "href": "keychain.html"}]}</script>
+<script src="js/skills-map.js" defer></script>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <p>© 2026 Zach Baker · Mechanical &amp; Bioengineering, University of Pittsburgh</p>
+  <nav aria-label="Footer">
+    <a href="mailto:zachbaker003@gmail.com">zachbaker003@gmail.com</a>
+    <a href="https://www.linkedin.com/in/bakerzachj/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+  </nav>
+</div></footer>
+</body>
+</html>
