@@ -6,6 +6,7 @@ from pages import PAGES, PROJECT_ORDER, PROJECTS
 
 OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 EMAIL = "zachbaker003@gmail.com"
+SITE = "https://zbakerengineering.com"
 LINKEDIN = "https://www.linkedin.com/in/bakerzachj/"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -35,7 +36,7 @@ FOOTER = f'''<footer class="site-footer"><div class="wrap">
   </nav>
 </div></footer>'''
 
-def doc(title, desc, active, body, og_img="img/gait-kit.jpg"):
+def doc(title, desc, active, body, og_img="img/gait-kit.jpg", path=""):
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -46,7 +47,9 @@ def doc(title, desc, active, body, og_img="img/gait-kit.jpg"):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{og_img}">
+<meta property="og:image" content="{SITE}/{og_img}">
+<meta property="og:url" content="{SITE}/{path}">
+<link rel="canonical" href="{SITE}/{path}">
 <meta name="theme-color" content="#f7f6f2">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 {FONTS}
@@ -90,13 +93,13 @@ def project_page(slug):
   </div>
   {pager}
 </div>'''
-    return doc(f'{p["title"]} · Zach Baker', p["lede"], "work", body, f'img/{p["hero"]}')
+    return doc(f'{p["title"]} · Zach Baker', p["lede"], "work", body, f'img/{p["hero"]}', slug + '.html')
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name, (title, desc, active, body) in PAGES.items():
         with open(os.path.join(OUT, name), "w") as f:
-            f.write(doc(title, desc, active, body))
+            f.write(doc(title, desc, active, body, path="" if name == "index.html" else name))
     for slug in PROJECT_ORDER:
         with open(os.path.join(OUT, slug + ".html"), "w") as f:
             f.write(project_page(slug))

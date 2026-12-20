@@ -10,3 +10,5 @@ Static site for GitHub Pages. No framework, no npm build.
 - `_src/` is ignored by GitHub Pages (Jekyll skips underscore folders), so do not add a `.nojekyll` file.
 - Links between pages are relative (`pcb.html`, `img/x.jpg`) so the site works both at `username.github.io/portfolio` and on a custom domain.
 - Only claim what the owner has confirmed. Keep power figures marked as estimates until measured.
+- The site is served at https://zbakerengineering.com. The `CNAME` file in the root holds that domain: never delete or overwrite it.
+- `resume.pdf` is generated outside this repo; replace it with the latest general resume when it changes.
