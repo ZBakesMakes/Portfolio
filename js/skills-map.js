@@ -1,3 +1,5 @@
+/* Shapes carry fallback fill/stroke attributes so a stale or missing stylesheet
+   never paints them solid black; css/style.css overrides them. */
 /* Skills map: fields (inner ring) -> skills (middle ring) -> projects (outer ring).
    Data comes from the #sm-data JSON block, which _src/pages.py writes. */
 (() => {
@@ -45,7 +47,7 @@
   // ---- draw rings ----
   const svg = $("#sm-radial");
   const gRings = el("g", {}, svg), gWires = el("g", {}, svg), gPads = el("g", {}, svg), gNodes = el("g", {}, svg);
-  [R.skill, R.proj].forEach(r => el("circle", {class: "ring", r}, gRings));
+  [R.skill, R.proj].forEach(r => el("circle", {class: "ring", r, fill: "none", stroke: "#dcd8ce"}, gRings));
 
   function arc(r, a0, a1, rev) {
     const [x0, y0] = pol(r, rev ? a1 : a0), [x1, y1] = pol(r, rev ? a0 : a1);
@@ -64,11 +66,11 @@
     return `M${p[0]} C${p[1]} ${p[2]} ${p[3]}`;
   }
   const pads = new Map(), wires = [];
-  const pad = (key, id, r, a) => { if (!pads.has(key)) { const [x, y] = pol(r, a); pads.set(key, {id, e: el("circle", {class: "pad", cx: x, cy: y, r: 4}, gPads)}); } };
+  const pad = (key, id, r, a) => { if (!pads.has(key)) { const [x, y] = pol(r, a); pads.set(key, {id, e: el("circle", {class: "pad", cx: x, cy: y, r: 4, fill: "#f7f6f2", stroke: "#dcd8ce"}, gPads)}); } };
 
   // hub
   const hub = el("g", {}, gNodes);
-  el("circle", {class: "hub", r: R.hub}, hub);
+  el("circle", {class: "hub", r: R.hub, fill: "#fff", stroke: "#dcd8ce"}, hub);
   const hubA = el("text", {class: "hub-a", "text-anchor": "middle", y: -1}, hub);
   const hubB = el("text", {class: "hub-b", "text-anchor": "middle", y: 22}, hub);
   hub.addEventListener("click", () => clear());
@@ -77,7 +79,7 @@
   const GAP = 0.03, EDGE = 0.12;
   FIELDS.forEach(f => {
     const g = el("g", {class: "n fld", tabindex: "0", role: "button", "aria-label": f.name}, gNodes);
-    el("path", {class: "sector shape", d: sector(R.fIn, R.fOut, f.a0 + GAP, f.a1 - GAP)}, g);
+    el("path", {class: "sector shape", fill: "#fff", stroke: "#dcd8ce", d: sector(R.fIn, R.fOut, f.a0 + GAP, f.a1 - GAP)}, g);
     const mid = wrapA((f.a0 + f.a1) / 2), lower = mid > 0.2 && mid < Math.PI - 0.2;
     el("path", {id: "sm-arc-" + f.id, d: arc((R.fIn + R.fOut) / 2 + (lower ? 5 : -5), f.a0, f.a1, lower), fill: "none"}, g);
     const t = el("text", {class: "sector-label", "dominant-baseline": "middle"}, g);
@@ -90,7 +92,7 @@
   SKILLS.forEach(s => {
     const [x, y] = pol(R.skill, s.a);
     const g = el("g", {class: "n sk", tabindex: "0", role: "button", "aria-label": `${s.name}: ${s.note}`, transform: `translate(${x},${y})`}, gNodes);
-    s.rect = el("rect", {class: "pill shape", rx: 19, ry: 19, height: 38, y: -19}, g);
+    s.rect = el("rect", {class: "pill shape", fill: "#fff", stroke: "#dcd8ce", rx: 19, ry: 19, height: 38, y: -19}, g);
     s.text = el("text", {class: "pill-label", "text-anchor": "middle", "dominant-baseline": "central"}, g);
     s.text.textContent = s.short;
     el("title", {}, g).textContent = `${s.name}: ${s.note}`;
@@ -100,7 +102,7 @@
       const f = FIELDS.find(x => x.id === fid), span = f.a1 - f.a0, rel = wrapA(s.a - f.a0);
       const a = rel <= span ? f.a0 + Math.min(Math.max(rel, EDGE), span - EDGE)
                             : ((rel - span) < (TAU - rel) ? f.a1 - EDGE : f.a0 + EDGE);
-      wires.push({a: fid, b: s.id, e: el("path", {class: "wire", d: wire(R.fOut, a, R.skill - 19, s.a)}, gWires)});
+      wires.push({a: fid, b: s.id, e: el("path", {class: "wire", fill: "none", stroke: "#dcd8ce", d: wire(R.fOut, a, R.skill - 19, s.a)}, gWires)});
       pad(fid + "@" + a.toFixed(3), fid, R.fOut, a);
     });
   });
@@ -111,7 +113,7 @@
     const a = el("a", {href: p.href, class: "n pj", "aria-label": `${p.name}, ${p.sub}`}, gNodes);
     const g = el("g", {transform: `translate(${x},${y})`}, a);
     const cp = el("clipPath", {id: "sm-clip-" + p.id}, g); el("circle", {r: R.thumb}, cp);
-    el("circle", {class: "thumb-ring shape", r: R.thumb + 1}, g);
+    el("circle", {class: "thumb-ring shape", r: R.thumb + 1, fill: "#f4e6dd", stroke: "#dcd8ce"}, g);
     if (p.img) el("image", {href: p.img, x: -R.thumb, y: -R.thumb, width: R.thumb * 2, height: R.thumb * 2, "clip-path": `url(#sm-clip-${p.id})`, preserveAspectRatio: "xMidYMid slice"}, g);
     else el("text", {class: "glyph", "text-anchor": "middle", "dominant-baseline": "central"}, g).textContent = p.glyph;
     // label sits outside the ring
@@ -124,7 +126,7 @@
     el("text", {class: "pj-sub", "text-anchor": anchor, x: lx, y: ly + 19}, g).textContent = p.sub;
     reg(p, "p", a);
     p.skills.forEach(sid => {
-      wires.push({a: sid, b: p.id, e: el("path", {class: "wire", d: wire(R.skill + 19, skill(sid).a, R.proj - R.thumb - 2, p.a)}, gWires)});
+      wires.push({a: sid, b: p.id, e: el("path", {class: "wire", fill: "none", stroke: "#dcd8ce", d: wire(R.skill + 19, skill(sid).a, R.proj - R.thumb - 2, p.a)}, gWires)});
     });
     pad(p.id + "<", p.id, R.proj - R.thumb - 2, p.a);
   });

@@ -1,10 +1,15 @@
 """Generates the static portfolio pages into /home/claude/site.
 Shared header/footer live here; page bodies live in pages.py."""
-import os, sys
+import hashlib, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from pages import PAGES, PROJECT_ORDER, PROJECTS
 
 OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+def ver(rel):
+    """Short content hash, appended as ?v= so browsers fetch a changed file instead of a cached copy."""
+    with open(os.path.join(OUT, rel), "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
 EMAIL = "zachbaker003@gmail.com"
 SITE = "https://zbakerengineering.com"
 LINKEDIN = "https://www.linkedin.com/in/bakerzachj/"
@@ -54,12 +59,12 @@ def doc(title, desc, active, body, og_img="img/gait-kit.jpg", path=""):
 <meta name="theme-color" content="#f7f6f2">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 {FONTS}
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v={ver("css/style.css")}">
 </head>
 <body>
 {header(active)}
 <main id="main">
-{body}
+{body.replace('src="js/skills-map.js"', f'src="js/skills-map.js?v={ver("js/skills-map.js")}"')}
 </main>
 {FOOTER}
 </body>
