@@ -313,7 +313,7 @@ INDEX = f'''<div class="wrap">
         <a class="btn" href="mailto:zachbaker003@gmail.com">Get in touch</a>
       </div>
     </div>
-    <figure class="hero-photo"><img src="img/gait-soldering.jpg" alt="Zach soldering prototype electronics at a lab bench" style="object-position:50% 55%"></figure>
+    <figure class="hero-photo"><img src="img/gait-soldering.jpg" alt="Zach soldering prototype electronics at a lab bench" style="object-position:50% 80%"></figure>
   </section>
 
   <div class="stats">
@@ -324,7 +324,7 @@ INDEX = f'''<div class="wrap">
   </div>
 
   <section id="work">
-    <div class="section-head"><h2>Selected work</h2><span class="muted mono" style="font-size:13px">{len(PROJECT_ORDER)} projects</span></div>
+    <div class="section-head"><h2>Selected work</h2><span class="muted mono" style="font-size:13px">{len(PROJECT_ORDER)} projects · <a href="skills.html">skills map →</a></span></div>
     {card("gait-tracker", featured=True)}
     <div class="grid">
       {"".join(card(s) for s in PROJECT_ORDER[1:])}
@@ -377,10 +377,84 @@ NOT_FOUND = '''<div class="wrap" style="padding:96px 0">
   <p class="lede">It may have moved. Try the <a href="index.html">project list</a> instead.</p>
 </div>'''
 
+# ---------- Skills map (skills.html) ----------
+# Three rings: field -> skill -> project. Only link a skill to a project whose page
+# (or the About page, for co-op and lab work) actually shows it.
+SKILLMAP_FIELDS = [
+    {"id": "me",  "k": "MECHE",    "short": "MechE",    "name": "Mechanical Engineering"},
+    {"id": "bio", "k": "BIOE",     "short": "BioE",     "name": "Bioengineering"},
+    {"id": "rob", "k": "ROBOTICS", "short": "Robotics", "name": "Robotics & Mechatronics"},
+]
+# Order matters: neighbors around the ring share fields, so wires stay short.
+SKILLMAP_SKILLS = [
+    {"id": "cad",   "short": "CAD",                "name": "CAD modeling",                "note": "SolidWorks (CSWA), Fusion 360",              "f": ["me"],        "p": ["bridge", "medical-product-design"]},
+    {"id": "fea",   "short": "FEA & statics",      "name": "FEA and statics",             "note": "SolidWorks Simulation vs. hand calcs",       "f": ["me"],        "p": ["bridge"]},
+    {"id": "num",   "short": "Numerical analysis", "name": "Numerical analysis",          "note": "MATLAB optimization, Python",                "f": ["me", "bio"], "p": ["bridge", "schneider"]},
+    {"id": "test",  "short": "Test methods",       "name": "Test methods and fixtures",   "note": "Fixture design, CAPA investigation",         "f": ["me", "bio"], "p": ["jnj"]},
+    {"id": "med",   "short": "Medical devices",    "name": "Medical device design",       "note": "Design controls, looks-like models",         "f": ["bio", "me"], "p": ["jnj", "medical-product-design", "gait-tracker"]},
+    {"id": "img",   "short": "Imaging",            "name": "Imaging and segmentation",    "note": "Micro-CT, Python, MATLAB",                   "f": ["bio"],       "p": ["schneider"]},
+    {"id": "user",  "short": "User research",      "name": "User research and usability", "note": "PT/OT interviews, user testing",             "f": ["bio"],       "p": ["jam-on", "gait-tracker"]},
+    {"id": "wear",  "short": "Wearables",          "name": "Wearable sensing",            "note": "IMU, heart rate, e-textiles",                "f": ["bio", "rob"], "p": ["gait-tracker", "vital-wear"]},
+    {"id": "sense", "short": "Sensors & logging",  "name": "Sensors and data logging",    "note": "IMU over I2C/SPI, microSD",                  "f": ["rob", "bio"], "p": ["gait-tracker", "pcb"]},
+    {"id": "fw",    "short": "Firmware",           "name": "Embedded firmware",           "note": "ESP32, Arduino, C/C++",                      "f": ["rob"],       "p": ["jam-on", "gait-tracker", "vital-wear", "pcb", "keychain"]},
+    {"id": "pcbd",  "short": "PCB design",         "name": "PCB design",                  "note": "KiCad schematic and layout",                 "f": ["rob"],       "p": ["pcb"]},
+    {"id": "power", "short": "Power design",       "name": "Power and battery design",    "note": "LiPo charging, deep sleep",                  "f": ["rob"],       "p": ["pcb", "keychain"]},
+    {"id": "proto", "short": "Prototyping",        "name": "Rapid prototyping",           "note": "3D printing, laser cutting, vacuum forming", "f": ["me", "rob"], "p": ["medical-product-design", "jam-on", "gait-tracker", "keychain"]},
+    {"id": "dfm",   "short": "DFM & GD&T",         "name": "DFM and GD&T",                "note": "Drawings, machine-assembly design",          "f": ["me", "rob"], "p": ["jnj", "pcb"]},
+]
+# Outer ring. Project pages pull title and thumbnail from PROJECTS; co-op and lab link to About.
+SKILLMAP_PROJECT_INFO = {
+    "bridge":       ("Truss Bridge",  "MATLAB · SolidWorks"),
+    "medical-product-design": ("Med. Product", "Looks-like model"),
+    "jam-on":       ("Jam On!",       "First place · Swanson Expo"),
+    "gait-tracker": ("Gait Tracker",  "Capstone · first prize"),
+    "vital-wear":   ("Vital Wear",    "E-textiles"),
+    "pcb":          ("Custom PCB",    "KiCad · 2-layer"),
+    "keychain":     ("OLED Handheld", "ESP32-C3 · gift build"),
+}
+SKILLMAP_PROJECTS = [
+    {"id": "jnj",       "short": "J&J co-op",     "name": "J&J MedTech co-op", "sub": "Co-op · 2025",     "glyph": "J&J", "href": "about.html"},
+    {"id": "schneider", "short": "Schneider Lab", "name": "Schneider Lab",     "sub": "Research · 2024–", "glyph": "LAB", "href": "about.html"},
+] + [
+    {"id": k, "short": short, "name": PROJECTS[k]["title"].replace("Custom PCB for the Gait Tracker", "Custom PCB"),
+     "sub": sub, "img": "img/" + PROJECTS[k]["thumb"], "href": k + ".html"}
+    for k, (short, sub) in SKILLMAP_PROJECT_INFO.items()
+]
+
+import json as _json
+_SKILLMAP_JSON = _json.dumps({"fields": SKILLMAP_FIELDS, "skills": SKILLMAP_SKILLS, "projects": SKILLMAP_PROJECTS},
+                             ensure_ascii=False).replace("</", "<\\/")
+
+SKILLS_PAGE = f'''<div class="wrap">
+  <div class="sm-head">
+    <div>
+      <p class="eyebrow">Skills map</p>
+      <h1>From field, to skill, to the work behind it</h1>
+      <p class="lede">Select a field or a skill to trace it outward to the projects that use it. Select a project to open it.</p>
+      <div class="sm-legend"><span>Field</span><span>Skill</span><span>Project</span></div>
+    </div>
+    <div class="sm-status"><span id="sm-readout" aria-live="polite"></span><button class="sm-reset" id="sm-reset" type="button">Clear</button></div>
+  </div>
+  <div id="sm-map">
+    <svg class="sm-radial" id="sm-radial" role="group" aria-label="Skills map: fields in the inner ring, skills in the middle ring, projects in the outer ring"></svg>
+    <div class="sm-list">
+      <section class="sm-fields"><h2><span>01</span> Field</h2><div class="sm-nodes" id="sm-cf"></div></section>
+      <section class="sm-skills"><h2><span>02</span> Skill</h2><div class="sm-nodes" id="sm-cs"></div></section>
+      <section class="sm-projects"><h2><span>03</span> Project</h2><div class="sm-nodes" id="sm-cp"></div></section>
+    </div>
+  </div>
+  <noscript><p>The skills map needs JavaScript. See the <a href="index.html#work">project list</a> instead.</p></noscript>
+</div>
+<script type="application/json" id="sm-data">{_SKILLMAP_JSON}</script>
+<script src="js/skills-map.js" defer></script>'''
+
 PAGES = {
     "index.html": ("Zach Baker · Mechanical & Bioengineering",
                    "Portfolio of Zach Baker: hardware design, prototyping, and test. Mechanical and bioengineering, University of Pittsburgh.",
                    "work", INDEX),
+    "skills.html": ("Skills map · Zach Baker",
+                    "How Zach Baker's mechanical, bioengineering, and mechatronics skills connect to his projects.",
+                    "skills", SKILLS_PAGE),
     "about.html": ("About · Zach Baker", "About Zach Baker, mechanical and bioengineering student at the University of Pittsburgh.", "about", ABOUT),
     "404.html": ("Page not found · Zach Baker", "Page not found.", "", NOT_FOUND),
 }
