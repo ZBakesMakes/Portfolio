@@ -23,7 +23,7 @@
 
   // ---- geometry ----
   const TAU = Math.PI * 2, START = -Math.PI / 2;
-  const R = {hub: 80, fIn: 104, fOut: 180, skill: 320, proj: 470, thumb: 36};
+  const R = {hub: 80, fIn: 104, fOut: 180, skill: 345, proj: 500, thumb: 36};
   const pol = (r, a) => [r * Math.cos(a), r * Math.sin(a)];
   const wrapA = a => ((a % TAU) + TAU) % TAU;
   const circMean = as => Math.atan2(as.reduce((s, a) => s + Math.sin(a), 0), as.reduce((s, a) => s + Math.cos(a), 0));

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Arm and Cycloidal Gearbox · Zach Baker</title>
+<meta name="claude:search" content="Personal engineering portfolio of a mechanical and bioengineering student: project case studies on a wearable gait tracker, a custom circuit board, an embedded handheld, and design course work, plus an about page. Clean light layout with photo cards.">
+<meta name="description" content="A 3D-printed two-joint arm driven by stepper motors. Right now I'm designing its shoulder: a 15:1 cycloidal gearbox I size, print, and test myself.">
+<meta property="og:title" content="Robot Arm and Cycloidal Gearbox · Zach Baker">
+<meta property="og:description" content="A 3D-printed two-joint arm driven by stepper motors. Right now I'm designing its shoulder: a 15:1 cycloidal gearbox I size, print, and test myself.">
+<meta property="og:image" content="https://zbakerengineering.com/img/arm-cycloidal-disc.jpg">
+<meta property="og:url" content="https://zbakerengineering.com/robot-arm.html">
+<link rel="canonical" href="https://zbakerengineering.com/robot-arm.html">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=d514d19b">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZB</span><span class="brand-name">Zach Baker</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html#work" aria-current="page">Work</a>
+    <a href="skills.html">Skills</a>
+    <a href="about.html">About</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a class="hide-sm" href="https://www.linkedin.com/in/bakerzachj/" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+  <a class="back" href="index.html#work">← All work</a>
+  <header class="p-head">
+    <p class="eyebrow">Personal project · Mechanical design · In progress</p>
+    <h1>Robot Arm and Cycloidal Gearbox</h1>
+    <p class="lede">A 3D-printed two-joint arm driven by stepper motors. Right now I'm designing its shoulder: a 15:1 cycloidal gearbox I size, print, and test myself.</p>
+  </header>
+  <dl class="meta"><div><dt>Role</dt><dd>Solo build</dd></div><div><dt>Timeline</dt><dd>Dec 2026 – Apr 2027, in progress</dd></div><div><dt>Hardware</dt><dd>NEMA 17 stepper, steel pins, stock bearings</dd></div><div><dt>Tools</dt><dd>SolidWorks, MATLAB, Bambu Lab P2S (PLA)</dd></div></dl>
+  <figure class="p-hero contain"><img src="img/arm-cycloidal-disc.jpg" alt="To-scale drawing of the cycloidal disc: a 15-lobe disc inside 16 ring pins, with six output pin holes and a central bearing" width="1600" height="1000"></figure>
+  <div class="p-body">
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#goal">The goal</a></li><li><a href="#ratio">Choosing the ratio</a></li><li><a href="#design">How it works</a></li><li><a href="#checks">Checking the loads</a></li><li><a href="#fits">Print fits and backlash</a></li><li><a href="#next">Status</a></li></ol></nav>
+    <div class="content"><section id="goal"><h2>The goal</h2>
+<p class="blurb">Give a NEMA 17 stepper enough torque to hold the arm's shoulder out straight, using a gearbox I design, print, and test myself.</p>
+<p>The arm is two printed links with a small servo claw. Held out horizontally, it's more than the motor can lift directly. I chose a cycloidal drive because it gets a high ratio in one compact stage. Its backlash also comes from clearances I set, so I can predict it on paper and then measure it.</p>
+<div class="numbers"><div><b>15:1</b><span>single-stage ratio</span></div><div><b>~2×</b><span>torque margin on the shoulder</span></div><div><b>< 1°</b><span>backlash target for v1</span></div></div></section><section id="ratio"><h2>Choosing the ratio</h2>
+<p class="blurb">The first ratio I picked was too low once I used a realistic efficiency for printed parts.</p>
+<p>I started at 10:1, which assumed the gearbox would be about 90% efficient. That's fair for a belt, but optimistic for plastic parts rolling on steel pins. At a more realistic 70%, 10:1 left almost no margin.</p>
+<div class="callout"><p><strong>Design change:</strong> 10:1 → 15:1. That keeps about a 2× safety margin on the shoulder at 70% efficiency.</p></div>
+</section><section id="design"><h2>How it works</h2>
+<p class="blurb">An eccentric shaft wobbles a lobed disc around a ring of steel pins, and every input turn moves the disc back by one lobe.</p>
+<p>The disc has 15 lobes inside 16 pins, so the output turns once for every 15 turns of the motor. Two discs run half a turn apart to cancel the wobble's vibration. Pins on the output hub pass through holes in both discs and pick up the slow rotation. Everything is printed in PLA except the steel pins and stock ball bearings.</p>
+<div class="callout"><p><strong>Design change:</strong> the two disc bearings have to slide onto the shaft from opposite ends, which made the motor-side collar too thin for a set screw. The printed v1 shaft grips the motor's D-shaped shaft by shape alone; the machined v2 shaft gets the set screw back.</p></div>
+</section><section id="checks"><h2>Checking the loads</h2>
+<p class="blurb">Hand calculations at the motor's stall torque passed everywhere except one place: the plastic around the output pins.</p>
+<p>I checked the pins, the disc contact, and the bearings at worst-case load before printing anything. The pins and bearings had plenty of margin. The PLA output plate didn't: the pins would crush the plastic they sit in.</p>
+<div class="callout"><p><strong>Design change:</strong> I added a tie ring joining the free ends of the output pins so they share the load. Until that's proven, v1 is only turned by hand, and v2 moves to an aluminum output plate.</p></div>
+</section><section id="fits"><h2>Print fits and backlash</h2>
+<p class="blurb">I printed test holes before designing any fits, because a 3D printer doesn't make holes the size you draw.</p>
+<p>A test coupon with holes in small steps showed they print about 0.2 mm undersize, so the pin holes are drawn oversize to match. I also printed and tested the motor-shaft bore on the real motor. From the chosen clearances, the backlash budget predicts about 0.9° for v1 and half that for v2.</p>
+<div class="callout"><p><strong>Design change:</strong> every pressed-pin and bearing hole is now sized from the coupon results instead of the nominal dimension.</p></div>
+</section><section id="next"><h2>Status</h2>
+<p class="blurb">Calculations and fit tests are done. v1 gets printed and assembled in January 2027.</p>
+<ul><li><strong>v1:</strong> confirm it turns a full output revolution smoothly at exactly 15:1.</li><li><strong>v2:</strong> tighter clearances, an aluminum output plate, and a machined shaft, with the backlash prediction written down before testing.</li><li><strong>Testing:</strong> backlash, stiffness, efficiency, and repeatability, published here as predicted vs. measured.</li><li><strong>Then:</strong> mount the gearbox on the arm's shoulder.</li></ul></section></div>
+  </div>
+  <nav class="pager" aria-label="More projects"><a href="gait-tracker.html"><small>← Previous</small>Wearable Gait Tracker</a><a class="next" href="pcb.html"><small>Next →</small>Custom PCB for the Gait Tracker</a></nav>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <p>© 2026 Zach Baker · Mechanical &amp; Bioengineering, University of Pittsburgh</p>
+  <nav aria-label="Footer">
+    <a href="mailto:zachbaker003@gmail.com">zachbaker003@gmail.com</a>
+    <a href="https://www.linkedin.com/in/bakerzachj/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+  </nav>
+</div></footer>
+</body>
+</html>
