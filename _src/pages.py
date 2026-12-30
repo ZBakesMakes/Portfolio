@@ -475,6 +475,106 @@ import json as _json
 _SKILLMAP_JSON = _json.dumps({"fields": SKILLMAP_FIELDS, "skills": SKILLMAP_SKILLS, "projects": SKILLMAP_PROJECTS},
                              ensure_ascii=False).replace("</", "<\\/")
 
+# Full technical skills list, shown under the tiles on skills.html.
+# Each entry: (skill, [where it shows]). Keys are project slugs, or "jnj" / "schneider" (About page).
+# Only list what a project page, the About page, or the resume shows. Planned work goes in once it's done.
+SKILL_INVENTORY = [
+    ("Mechanical design and CAD", [
+        ("SolidWorks parts and assemblies (CSWA)", ["jnj", "bridge", "medical-product-design"]),
+        ("Engineering drawings with GD&T", ["jnj"]),
+        ("SolidWorks weldments", ["bridge"]),
+        ("Fusion 360", ["medical-product-design"]),
+        ("Onshape", []),
+        ("Test fixture design", ["jnj"]),
+        ("Drawings and BOMs for machine shops", ["jnj"]),
+        ("Cycloidal gear design", ["robot-arm"]),
+        ("Bearing selection and L10 life", ["robot-arm"]),
+        ("Electronics enclosure design", ["keychain"]),
+    ]),
+    ("Analysis", [
+        ("Statics and stress hand calculations", ["bridge", "robot-arm"]),
+        ("FEA in SolidWorks Simulation", ["bridge"]),
+        ("Contact stress, pin shear, and bending checks", ["robot-arm"]),
+        ("Truss optimization in MATLAB", ["bridge"]),
+        ("Torque and gear-ratio sizing", ["robot-arm"]),
+        ("Backlash budgeting from clearances", ["robot-arm"]),
+        ("Design of experiments", ["schneider"]),
+        ("Statistical analysis in Minitab", ["jnj"]),
+    ]),
+    ("Prototyping and fabrication", [
+        ("FDM 3D printing (PLA)", ["robot-arm", "keychain"]),
+        ("SLA 3D printing (Formlabs)", ["jnj"]),
+        ("Fit coupons to calibrate printed clearances", ["robot-arm"]),
+        ("Laser cutting", ["jam-on"]),
+        ("Vacuum forming", ["medical-product-design"]),
+        ("Foam-core models", ["gait-tracker", "medical-product-design"]),
+        ("Hand finishing and painting", ["medical-product-design"]),
+        ("Soldering and perfboard wiring", ["keychain", "gait-tracker"]),
+    ]),
+    ("Electronics and embedded", [
+        ("KiCad schematic capture", ["pcb"]),
+        ("2-layer PCB layout with ERC/DRC", ["pcb"]),
+        ("Ordering assembled boards (JLCPCB)", ["pcb"]),
+        ("LiPo charging and USB-C power path", ["pcb"]),
+        ("Reverse-polarity protection", ["pcb"]),
+        ("RF antenna keep-out", ["pcb"]),
+        ("ESP32 and ESP32-C3", ["gait-tracker", "pcb", "keychain"]),
+        ("Arduino", ["jam-on"]),
+        ("C/C++ firmware", ["keychain", "gait-tracker"]),
+        ("I2C and SPI sensors", ["gait-tracker", "keychain"]),
+        ("IMU integration", ["gait-tracker"]),
+        ("microSD data logging", ["gait-tracker"]),
+        ("Battery sensing with an ADC divider", ["keychain"]),
+        ("Deep-sleep power management", ["keychain"]),
+        ("E-textiles and wearable sensors", ["vital-wear"]),
+        ("NEMA 17 stepper motors", ["robot-arm"]),
+    ]),
+    ("Test, quality, and regulatory", [
+        ("Test method development and validation", ["jnj"]),
+        ("Instron mechanical testing", ["jnj"]),
+        ("CAPA investigation", ["jnj"]),
+        ("Root-cause analysis", ["jnj", "gait-tracker"]),
+        ("Design FMEA", ["gait-tracker"]),
+        ("Hazard analysis", ["gait-tracker"]),
+        ("Design controls", ["jnj"]),
+        ("Working in an ISO 13485 quality system", ["jnj"]),
+        ("Test reports and technical writing", ["jnj"]),
+        ("Patented test fixture (named inventor)", ["jnj"]),
+    ]),
+    ("Bioengineering and lab", [
+        ("Wet-lab specimen preparation", ["schneider", "jnj"]),
+        ("Contrast staining", ["schneider"]),
+        ("Micro-CT imaging", ["schneider"]),
+        ("Image segmentation in Python and MATLAB", ["schneider"]),
+        ("Machine-learning methods across imaging modalities", ["schneider"]),
+        ("User research and clinician interviews", ["gait-tracker"]),
+        ("Usability testing", ["jam-on", "gait-tracker"]),
+        ("Accessible design", ["jam-on"]),
+        ("Looks-like medical device prototypes", ["medical-product-design"]),
+    ]),
+    ("Software and tools", [
+        ("MATLAB", ["bridge", "robot-arm", "schneider"]),
+        ("Python", ["schneider"]),
+        ("Minitab", ["jnj"]),
+        ("Arduino IDE", ["keychain", "jam-on"]),
+    ]),
+]
+
+def _inventory_html():
+    names = {p["id"]: (p["short"], p["href"]) for p in SKILLMAP_PROJECTS}
+    out = []
+    for cat, items in SKILL_INVENTORY:
+        lis = []
+        for skill, where in items:
+            links = " · ".join(f'<a href="{names[w][1]}">{names[w][0]}</a>' for w in where)
+            lis.append(f"<li><span>{skill.replace('&', '&amp;')}</span>" + (f"<small>{links}</small>" if links else "") + "</li>")
+        out.append(f'<section class="sm-cat"><h3>{cat}</h3><ul>{"".join(lis)}</ul></section>')
+    n = sum(len(i) for _, i in SKILL_INVENTORY)
+    return (f'<section class="sm-inventory" id="all-skills"><h2><span>04</span> All technical skills <em>{n}</em></h2>'
+            f'<div class="sm-cats">{"".join(out)}</div></section>')
+
+_SKILL_INVENTORY_HTML = _inventory_html()
+
 SKILLS_PAGE = f'''<div class="wrap">
   <div class="sm-head">
     <div>
@@ -489,7 +589,8 @@ SKILLS_PAGE = f'''<div class="wrap">
     <section class="sm-skills"><h2><span>02</span> Skill</h2><div class="sm-nodes" id="sm-cs"></div></section>
     <section class="sm-projects"><h2><span>03</span> Project</h2><div class="sm-nodes" id="sm-cp"></div></section>
   </div>
-  <noscript><p>This page needs JavaScript. See the <a href="index.html#work">project list</a> instead.</p></noscript>
+  <noscript><p>The filters need JavaScript; the full list below works without it.</p></noscript>
+  {_SKILL_INVENTORY_HTML}
 </div>
 <script type="application/json" id="sm-data">{_SKILLMAP_JSON}</script>
 <script src="js/skills-map.js" defer></script>'''
