@@ -478,22 +478,18 @@ _SKILLMAP_JSON = _json.dumps({"fields": SKILLMAP_FIELDS, "skills": SKILLMAP_SKIL
 SKILLS_PAGE = f'''<div class="wrap">
   <div class="sm-head">
     <div>
-      <p class="eyebrow">Skills map</p>
+      <p class="eyebrow">Skills</p>
       <h1>From field, to skill, to the work behind it</h1>
-      <p class="lede">Select a field or a skill to trace it outward to the projects that use it. Select a project to open it.</p>
-      <div class="sm-legend"><span>Field</span><span>Skill</span><span>Project</span></div>
+      <p class="lede">Pick a field to see its skills, then a skill to see the projects that show it.</p>
     </div>
     <div class="sm-status"><span id="sm-readout" aria-live="polite"></span><button class="sm-reset" id="sm-reset" type="button">Clear</button></div>
   </div>
-  <div id="sm-map">
-    <svg class="sm-radial" id="sm-radial" role="group" aria-label="Skills map: fields in the inner ring, skills in the middle ring, projects in the outer ring"></svg>
-    <div class="sm-list">
-      <section class="sm-fields"><h2><span>01</span> Field</h2><div class="sm-nodes" id="sm-cf"></div></section>
-      <section class="sm-skills"><h2><span>02</span> Skill</h2><div class="sm-nodes" id="sm-cs"></div></section>
-      <section class="sm-projects"><h2><span>03</span> Project</h2><div class="sm-nodes" id="sm-cp"></div></section>
-    </div>
+  <div id="sm-map" class="sm-list">
+    <section class="sm-fields"><h2><span>01</span> Field</h2><div class="sm-nodes" id="sm-cf"></div></section>
+    <section class="sm-skills"><h2><span>02</span> Skill</h2><div class="sm-nodes" id="sm-cs"></div></section>
+    <section class="sm-projects"><h2><span>03</span> Project</h2><div class="sm-nodes" id="sm-cp"></div></section>
   </div>
-  <noscript><p>The skills map needs JavaScript. See the <a href="index.html#work">project list</a> instead.</p></noscript>
+  <noscript><p>This page needs JavaScript. See the <a href="index.html#work">project list</a> instead.</p></noscript>
 </div>
 <script type="application/json" id="sm-data">{_SKILLMAP_JSON}</script>
 <script src="js/skills-map.js" defer></script>'''
