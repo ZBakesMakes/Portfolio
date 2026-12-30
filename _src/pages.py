@@ -27,7 +27,7 @@ def video(yt, title):
 
 # --------------------------------------------------------------------------------------------
 PROJECTS = {}
-PROJECT_ORDER = ["gait-tracker", "pcb", "keychain", "jam-on", "medical-product-design", "bridge", "vital-wear"]
+PROJECT_ORDER = ["gait-tracker", "robot-arm", "pcb", "keychain", "jam-on", "medical-product-design", "bridge", "vital-wear"]
 
 PROJECTS["gait-tracker"] = dict(
     slug="gait-tracker",
@@ -75,6 +75,54 @@ PROJECTS["gait-tracker"] = dict(
 <p>I own the physical verification tests, including confirming that the housing's geometry and mass meet the product design specification so the device is easy and comfortable to wear.</p>
 """ + ul(["Assemble and bring up the custom PCB.", "Low-power firmware (buffered IMU reads with light sleep) to extend runtime.",
           "Validate gait speed against a VICON motion-capture system.", "Design the final enclosure from the board's 3D model."])),
+    ],
+)
+
+PROJECTS["robot-arm"] = dict(
+    slug="robot-arm",
+    title="Robot Arm and Cycloidal Gearbox",
+    eyebrow="Personal project · Mechanical design · In progress",
+    lede="A 3D-printed two-joint arm driven by stepper motors. Right now I'm designing its shoulder: a 15:1 cycloidal gearbox I size, print, and test myself.",
+    card="In progress: a 15:1 cycloidal gearbox for the shoulder of a 3D-printed 2-joint arm, sized from the arm's load with backlash predicted before testing.",
+    tags=["Mechanism design", "Cycloidal drive", "MATLAB", "3D printing"],
+    thumb="arm-cycloidal-disc-thumb.jpg",
+    hero="arm-cycloidal-disc.jpg",
+    hero_contain=True,
+    hero_alt="To-scale drawing of the cycloidal disc: a 15-lobe disc inside 16 ring pins, with six output pin holes and a central bearing",
+    meta=[("Role", "Solo build"), ("Timeline", "Dec 2026 – Apr 2027, in progress"),
+          ("Hardware", "NEMA 17 stepper, steel pins, stock bearings"),
+          ("Tools", "SolidWorks, MATLAB, Bambu Lab P2S (PLA)")],
+    sections=[
+        ("goal", "The goal", """
+<p class="blurb">Give a NEMA 17 stepper enough torque to hold the arm's shoulder out straight, using a gearbox I design, print, and test myself.</p>
+<p>The arm is two printed links with a small servo claw. Held out horizontally, it's more than the motor can lift directly. I chose a cycloidal drive because it gets a high ratio in one compact stage. Its backlash also comes from clearances I set, so I can predict it on paper and then measure it.</p>
+""" + nums([("15:1", "single-stage ratio"), ("~2×", "torque margin on the shoulder"), ("< 1°", "backlash target for v1")])),
+        ("ratio", "Choosing the ratio", """
+<p class="blurb">The first ratio I picked was too low once I used a realistic efficiency for printed parts.</p>
+<p>I started at 10:1, which assumed the gearbox would be about 90% efficient. That's fair for a belt, but optimistic for plastic parts rolling on steel pins. At a more realistic 70%, 10:1 left almost no margin.</p>
+<div class="callout"><p><strong>Design change:</strong> 10:1 → 15:1. That keeps about a 2× safety margin on the shoulder at 70% efficiency.</p></div>
+"""),
+        ("design", "How it works", """
+<p class="blurb">An eccentric shaft wobbles a lobed disc around a ring of steel pins, and every input turn moves the disc back by one lobe.</p>
+<p>The disc has 15 lobes inside 16 pins, so the output turns once for every 15 turns of the motor. Two discs run half a turn apart to cancel the wobble's vibration. Pins on the output hub pass through holes in both discs and pick up the slow rotation. Everything is printed in PLA except the steel pins and stock ball bearings.</p>
+<div class="callout"><p><strong>Design change:</strong> the two disc bearings have to slide onto the shaft from opposite ends, which made the motor-side collar too thin for a set screw. The printed v1 shaft grips the motor's D-shaped shaft by shape alone; the machined v2 shaft gets the set screw back.</p></div>
+"""),
+        ("checks", "Checking the loads", """
+<p class="blurb">Hand calculations at the motor's stall torque passed everywhere except one place: the plastic around the output pins.</p>
+<p>I checked the pins, the disc contact, and the bearings at worst-case load before printing anything. The pins and bearings had plenty of margin. The PLA output plate didn't: the pins would crush the plastic they sit in.</p>
+<div class="callout"><p><strong>Design change:</strong> I added a tie ring joining the free ends of the output pins so they share the load. Until that's proven, v1 is only turned by hand, and v2 moves to an aluminum output plate.</p></div>
+"""),
+        ("fits", "Print fits and backlash", """
+<p class="blurb">I printed test holes before designing any fits, because a 3D printer doesn't make holes the size you draw.</p>
+<p>A test coupon with holes in small steps showed they print about 0.2 mm undersize, so the pin holes are drawn oversize to match. I also printed and tested the motor-shaft bore on the real motor. From the chosen clearances, the backlash budget predicts about 0.9° for v1 and half that for v2.</p>
+<div class="callout"><p><strong>Design change:</strong> every pressed-pin and bearing hole is now sized from the coupon results instead of the nominal dimension.</p></div>
+"""),
+        ("next", "Status", """
+<p class="blurb">Calculations and fit tests are done. v1 gets printed and assembled in January 2027.</p>
+""" + ul(["<strong>v1:</strong> confirm it turns a full output revolution smoothly at exactly 15:1.",
+          "<strong>v2:</strong> tighter clearances, an aluminum output plate, and a machined shaft, with the backlash prediction written down before testing.",
+          "<strong>Testing:</strong> backlash, stiffness, efficiency, and repeatability, published here as predicted vs. measured.",
+          "<strong>Then:</strong> mount the gearbox on the arm's shoulder."])),
     ],
 )
 
@@ -387,9 +435,9 @@ SKILLMAP_FIELDS = [
 ]
 # Order matters: neighbors around the ring share fields, so wires stay short.
 SKILLMAP_SKILLS = [
-    {"id": "cad",   "short": "CAD",                "name": "CAD modeling",                "note": "SolidWorks (CSWA), Fusion 360",              "f": ["me"],        "p": ["bridge", "medical-product-design"]},
+    {"id": "cad",   "short": "CAD",                "name": "CAD modeling",                "note": "SolidWorks (CSWA), Fusion 360",              "f": ["me"],        "p": ["bridge", "medical-product-design", "robot-arm"]},
     {"id": "fea",   "short": "FEA & statics",      "name": "FEA and statics",             "note": "SolidWorks Simulation vs. hand calcs",       "f": ["me"],        "p": ["bridge"]},
-    {"id": "num",   "short": "Numerical analysis", "name": "Numerical analysis",          "note": "MATLAB optimization, Python",                "f": ["me", "bio"], "p": ["bridge", "schneider"]},
+    {"id": "num",   "short": "Numerical analysis", "name": "Numerical analysis",          "note": "MATLAB optimization, Python",                "f": ["me", "bio"], "p": ["bridge", "schneider", "robot-arm"]},
     {"id": "test",  "short": "Test methods",       "name": "Test methods and fixtures",   "note": "Fixture design, CAPA investigation",         "f": ["me", "bio"], "p": ["jnj"]},
     {"id": "med",   "short": "Medical devices",    "name": "Medical device design",       "note": "Design controls, looks-like models",         "f": ["bio", "me"], "p": ["jnj", "medical-product-design", "gait-tracker"]},
     {"id": "img",   "short": "Imaging",            "name": "Imaging and segmentation",    "note": "Micro-CT, Python, MATLAB",                   "f": ["bio"],       "p": ["schneider"]},
@@ -399,7 +447,8 @@ SKILLMAP_SKILLS = [
     {"id": "fw",    "short": "Firmware",           "name": "Embedded firmware",           "note": "ESP32, Arduino, C/C++",                      "f": ["rob"],       "p": ["jam-on", "gait-tracker", "vital-wear", "pcb", "keychain"]},
     {"id": "pcbd",  "short": "PCB design",         "name": "PCB design",                  "note": "KiCad schematic and layout",                 "f": ["rob"],       "p": ["pcb"]},
     {"id": "power", "short": "Power design",       "name": "Power and battery design",    "note": "LiPo charging, deep sleep",                  "f": ["rob"],       "p": ["pcb", "keychain"]},
-    {"id": "proto", "short": "Prototyping",        "name": "Rapid prototyping",           "note": "3D printing, laser cutting, vacuum forming", "f": ["me", "rob"], "p": ["medical-product-design", "jam-on", "gait-tracker", "keychain"]},
+    {"id": "proto", "short": "Prototyping",        "name": "Rapid prototyping",           "note": "3D printing, laser cutting, vacuum forming", "f": ["me", "rob"], "p": ["medical-product-design", "jam-on", "gait-tracker", "keychain", "robot-arm"]},
+    {"id": "mech",  "short": "Mechanisms",         "name": "Mechanism design",            "note": "Cycloidal gearing, bearing and pin load checks", "f": ["me", "rob"], "p": ["robot-arm"]},
     {"id": "dfm",   "short": "DFM & GD&T",         "name": "DFM and GD&T",                "note": "Drawings, machine-assembly design",          "f": ["me", "rob"], "p": ["jnj", "pcb"]},
 ]
 # Outer ring. Project pages pull title and thumbnail from PROJECTS; co-op and lab link to About.
@@ -411,6 +460,7 @@ SKILLMAP_PROJECT_INFO = {
     "vital-wear":   ("Vital Wear",    "E-textiles"),
     "pcb":          ("Custom PCB",    "KiCad · 2-layer"),
     "keychain":     ("OLED Handheld", "ESP32-C3 · gift build"),
+    "robot-arm":    ("Robot Arm",     "In progress · 15:1 gearbox"),
 }
 SKILLMAP_PROJECTS = [
     {"id": "jnj",       "short": "J&J co-op",     "name": "J&J MedTech co-op", "sub": "Co-op · 2025",     "glyph": "J&J", "href": "about.html"},
